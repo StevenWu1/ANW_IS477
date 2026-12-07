@@ -19,7 +19,7 @@ This is one of the two ridership measures for us. Since every row has a date, we
 
 ### CTA L Station Entries by Day
 
-File: L_Stations.csv, stored on Box at [BOX LINK] because the file is 63.5 MB, which exceeds the limits of GitHub storage.
+File: L_Stations.csv
 
 Source: https://data.cityofchicago.org/Transportation/CTA-Ridership-L-Station-Entries-Daily-Totals/5neh-572f
 
