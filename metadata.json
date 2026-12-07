@@ -1,0 +1,81 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "Chicago Weather and CTA Ridership",
+  "description": "Daily CTA bus route ridership and L station entries joined with daily NOAA weather (temperature, precipitation, snow) for Chicago, used to look at how weather affects transit ridership. IS 477 final project.",
+  "creator": [
+    {"@type": "Person", "name": "Steven Wu"},
+    {"@type": "Person", "name": "Gabriel Ruiz Camargo"},
+    {"@type": "Person", "name": "Brandon Gacek"},
+    {"@type": "Person", "name": "Sree Datla"}
+  ],
+  "keywords": ["CTA", "ridership", "public transit", "weather", "NOAA", "GHCN-Daily", "Chicago"],
+  "spatialCoverage": {"@type": "Place", "name": "Chicago, Illinois"},
+  "temporalCoverage": "2001-01-01/2026-10-18",
+  "isBasedOn": [
+    {
+      "@type": "Dataset",
+      "name": "CTA - Ridership - Bus Routes - Daily Totals by Route",
+      "url": "https://data.cityofchicago.org/Transportation/CTA-Ridership-Bus-Routes-Daily-Totals-by-Route/jyb9-n7fm",
+      "publisher": {"@type": "Organization", "name": "Chicago Transit Authority, City of Chicago Data Portal"},
+      "usageInfo": "City of Chicago Data Portal Terms of Use"
+    },
+    {
+      "@type": "Dataset",
+      "name": "CTA - Ridership - 'L' Station Entries - Daily Totals",
+      "url": "https://data.cityofchicago.org/Transportation/CTA-Ridership-L-Station-Entries-Daily-Totals/5neh-572f",
+      "publisher": {"@type": "Organization", "name": "Chicago Transit Authority, City of Chicago Data Portal"},
+      "usageInfo": "City of Chicago Data Portal Terms of Use"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Global Historical Climatology Network - Daily (GHCN-Daily), Version 3, stations USC00111550 and US1ILCK0192",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+      "identifier": "https://doi.org/10.7289/V5D21VHZ",
+      "publisher": {"@type": "Organization", "name": "NOAA National Centers for Environmental Information"},
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "Bus_Routes.csv",
+      "contentUrl": "Data/Bus_Routes.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "33838656 bytes",
+      "sha256": "af9267378d37ff28bcd31e23574606a06415daa4518384b34b2d82003bde53f5",
+      "temporalCoverage": "2001-01-01/2026-08-31"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "L_Stations.csv",
+      "contentUrl": "BOX LINK GOES HERE",
+      "encodingFormat": "text/csv",
+      "contentSize": "63538422 bytes",
+      "sha256": "83dad75cb7ac3fa7aa35b294cd77a10067513b47fed64398f4fcb1d156855508",
+      "temporalCoverage": "2001-01-01/2026-08-31"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Temperature.csv",
+      "contentUrl": "Data/Temperature.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "1384897 bytes",
+      "sha256": "3f2cc9e1d8cd46429beafa7540acc91e84daa88c10cfafebbca21afdb4dc69d9",
+      "temporalCoverage": "2005-06-01/2026-10-18"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Water.csv",
+      "contentUrl": "Data/Water.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "548922 bytes",
+      "sha256": "2e63fcaff3f020bf90c58fb87f07d4e7329df1fe82a4df0b00cf6195a40089e0",
+      "temporalCoverage": "2011-08-31/2026-10-17"
+    }
+  ],
+  "variableMeasured": [
+    "rides", "daytype", "route", "station_id", "stationname",
+    "TMAX", "TMIN", "TOBS", "PRCP", "SNOW", "SNWD"
+  ]
+}
