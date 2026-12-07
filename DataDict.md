@@ -1,10 +1,10 @@
 # Data Dictionary
 
 This file goes over the four datasets in our Data folder and the tables we make from them in [basic_clean_merge.ipynb](Code/basic_clean_merge.ipynb). The row counts and missing values come from [initial_exploration.ipynb](Code/initial_exploration.ipynb).
-x
+
 ## Bus_Routes.csv
 
-This is the daily number of bus rides for each CTA route. It comes from the [Chicago Data Portal](https://data.cityofchicago.org/Transportation/CTA-Ridership-Bus-Routes-Daily-Totals-by-Route/jyb9-n7fm). Each row is one route on one day. It has 1,124,170 rows, 188 routes, and 9,374 different dates. There are no missing values.
+This is the daily number of bus rides for each CTA route. It comes from the [Chicago Data Portal](https://data.cityofchicago.org/Transportation/CTA-Ridership-Bus-Routes-Daily-Totals-by-Route/jyb9-n7fm). Each row is one route on one day. It has 1,124,170 rows, 188 routes, and 9,374 different dates from January 1, 2001 to August 31, 2026. There are no missing values.
 
 | Column | Type | What it is |
 |---|---|---|
@@ -15,7 +15,7 @@ This is the daily number of bus rides for each CTA route. It comes from the [Chi
 
 ## L_Stations.csv
 
-This is the daily number of people entering each CTA L station. It comes from the [Chicago Data Portal](https://data.cityofchicago.org/Transportation/CTA-Ridership-L-Station-Entries-Daily-Totals/5neh-572f). Each row is one station on one day. It has 1,337,855 rows, 149 station names, and 9,374 different dates. There are no missing values.
+This is the daily number of people entering each CTA L station. It comes from the [Chicago Data Portal](https://data.cityofchicago.org/Transportation/CTA-Ridership-L-Station-Entries-Daily-Totals/5neh-572f). Each row is one station on one day. It has 1,337,855 rows, 149 station names, and 9,374 different dates from January 1, 2001 to August 31, 2026. There are no missing values.
 
 | Column | Type | What it is |
 |---|---|---|
@@ -29,7 +29,7 @@ This dataset counts people entering a station, not riding a line. So if someone 
 
 ## Temperature.csv
 
-This is daily temperature from NOAA. We downloaded it for the Chicago Northerly Island station, but the file actually has two stations in it. It has 12,059 rows. 7,563 are from Northerly Island (USC00111550) and the other 4,496 are from Park Ridge (US1ILCK0192).
+This is daily temperature from NOAA. We downloaded it for the Chicago Northerly Island station, but the file actually has two stations in it. It has 12,059 rows. 7,563 are from Northerly Island (USC00111550) and the other 4,496 are from Park Ridge (US1ILCK0192). The Northerly Island rows go from June 1, 2005 to October 18, 2026.
 
 | Column | Type | What it is | Missing |
 |---|---|---|---|
@@ -46,7 +46,7 @@ This is daily temperature from NOAA. We downloaded it for the Chicago Northerly 
 
 ## Water.csv
 
-This is daily rain and snow from NOAA for the Park Ridge station. Each row is one day. It has 4,495 rows.
+This is daily rain and snow from NOAA for the Park Ridge station. Each row is one day. It has 4,495 rows from August 31, 2011 to October 17, 2026.
 
 | Column | Type | What it is | Missing |
 |---|---|---|---|
