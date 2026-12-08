@@ -1,6 +1,7 @@
 # Analyzing the Patterns between Weather and Public Transportation Ridership
 
 Contributors: 
+
 * Steven Wu
 * Gabe Ruiz Camargo
 * Sree Datla
@@ -112,6 +113,6 @@ Sequence of steps required for someone else to reproduce your results.
 
 ## References
 
-- Chicago Transit Authority. CTA - Ridership - Bus Routes - Daily Totals by Route. City of Chicago Data Portal. https://data.cityofchicago.org/Transportation/CTA-Ridership-Bus-Routes-Daily-Totals-by-Route/jyb9-n7fm
-- Chicago Transit Authority. CTA - Ridership - 'L' Station Entries - Daily Totals. City of Chicago Data Portal. https://data.cityofchicago.org/Transportation/CTA-Ridership-L-Station-Entries-Daily-Totals/5neh-572f
-- Menne, M.J., et al. (2012). Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. Stations USC00111550 and US1ILCK0192. NOAA National Climatic Data Center. doi:10.7289/V5D21VHZ
+1.  Chicago Transit Authority. CTA - Ridership - Bus Routes - Daily Totals by Route. City of Chicago Data Portal. https://data.cityofchicago.org/Transportation/CTA-Ridership-Bus-Routes-Daily-Totals-by-Route/jyb9-n7fm
+2.  Chicago Transit Authority. CTA - Ridership - 'L' Station Entries - Daily Totals. City of Chicago Data Portal. https://data.cityofchicago.org/Transportation/CTA-Ridership-L-Station-Entries-Daily-Totals/5neh-572f
+3.  Menne, M.J., et al. (2012). Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. Stations USC00111550 and US1ILCK0192. NOAA National Climatic Data Center. doi:10.7289/V5D21VHZ
