@@ -6,7 +6,7 @@ Contributors:
 * Sree Datla
 * Brandon Gacek
 
-## Summary
+## Summary (Sree)
 
 [500-600 words] Description of your project, motivation, research question(s), and any findings.
 
@@ -105,7 +105,7 @@ future work.
 on the project.
 
 
-## Reproducing
+## Reproducing (Steven/Gabe)
 
 Sequence of steps required for someone else to reproduce your results.
 
