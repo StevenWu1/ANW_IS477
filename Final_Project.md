@@ -8,7 +8,22 @@ Contributors:
 
 ## Summary (Sree)
 
-[500-600 words] Description of your project, motivation, research question(s), and any findings.
+Our project is examining how the weather impacts public transportation usage in Chicago. Weather is often a key factor in the ways by which people get around a city. A very cold or snowy day could be a factor that causes some individuals to use the bus instead of walking. It may also mean others decide to stay at home and not go out at all. If such behavior patterns are indeed real and able to be measured, they may be useful for the Chicago Transit Authority (CTA) as they plan service offerings, such as when to add or reduce service through the addition or subtraction of buses or trains.
+
+Our research questions were:
+- What effect do specific weather conditions have on public transportation ridership in Chicago?
+- Do we see ridership increase or decrease under certain conditions? Which ones?
+- Why do we think a relationship (or lack of one) exists, and can we draw conclusions that could be useful for the CTA's planning?
+
+To answer these questions, we employed four datasets obtained from two data sources. From the Chicago Data Portal, we selected the daily CTA bus ridership statistics based on route and the number of people entering each L station on a daily basis. With NOAA's GHCN-Daily data source, we obtained daily temperature records from the Chicago Northerly Island station and daily precipitation and snow records from the Park Ridge station. The ridership data spans from January 1, 2001, to August 31, 2026, while the temperature records start in 2005 and the precipitation and snow records begin in 2011.
+
+We first processed the datasets individually. Specifically, we converted ride counts from text with commas into numerical form; we standardized the date format and removed duplicates and inconsistencies (i.e. averaged 618 duplicate rows from 2011 of the "L" data), and filled in any gaps in precipitation and snow accumulation. After we had processed the L and bus datasets independently, we merged both into one large transit table and joined them to the weather table on date of occurrence. Ultimately, the combined weather and transit dataset contains just over a million rows, keeping only the rows where both weather and transit data were present.
+
+From our research and graphs, the major theme in ridership data has not been related to the weather, but time. Bus usage was already decreasing prior to the pandemic, when it went from ~313 million rides in 2012 to ~236 million rides in 2019. Usage was ~120 million rides in 2020, then slowly recovered through to 2025, where it reached ~199 million. The type of day has a tremendous effect on ridership, where the average route has 6,128 daily riders during the workweek, while a route is going to only see 5,419 riders on a Saturday, and 4,142 riders on a Sunday or a holiday.
+
+When we examined the number of daily riders using public transport buses with temperature, we could observe no clear trend or correlation because the effect of temperature is relatively small when compared to other factors that change daily. There was, however, one pattern that was more apparent. On particularly cold days, below 20 degrees Fahrenheit, ridership decreased, although there are not many of those days in the data, meaning we were careful not to draw strong conclusions regarding it.
+
+Overall, our results suggest that temperature is only weakly connected to ridership and only at the extremes. Other aspects, like long-term trends, the pandemic and the day of the week, matter much more for the ridership data.
 
 ## Data Profile
 
@@ -101,8 +116,17 @@ future work.
 
 ## Challenges (Sree)
 
-[~500 words] Discuss the main challenges you encountered while working
-on the project.
+The first problem we came across was the weather data itself. We downloaded Temperature.csv from the Northerly Island station and it was not all from the Northerly Island station, it had rows from two different stations in it. Park Ridge doesn't measure temperature, so all 4,496 of its rows were blank for every temperature measurement. When merging these weather data sets, we ended up with two rows for most dates instead of one, since we were merging the Northerly Island station and the Park Ridge station data sets.
+
+We also had a similar issue when our temperature and precipitation data were from two separate weather stations about 17 miles apart. This resulted in temperature and rain measures for the same day being taken at separate points. Additionally, precipitation data begins from the year 2011 only, whereas ridership data dates back to 2001. This led to an instance where the data for ridership in the earlier periods could not be associated with any rain or snow data and got excluded from the merge process.
+
+One of our difficulties was dealing with missing data. We had about 75% of snow depth data and about 33% of snowfall data missing from Park Ridge. In order to overcome this issue, we set all of the missing data points to zero; however, this may not have been accurate, since a missing value does not always mean the site had no snow during that period of time. Another difficulty was dealing with L station rows and bus route rows with zero trips. We had 15,677 L station rows and 36 bus route rows with no passengers, and since there was no indicator for these, we could not know if the stations were simply closed or if there were days with zero riders.
+
+The large size of the data further complicated things. With over a million rows of data once we merged everything and a significant number of days, it was hard to see anything in a simple visual like the graph showing temperature against daily rides. It turned into something resembling a large cloud of points, making it hard to determine any sort of trend.
+
+There were also problems when trying to work as a group using notebooks separately. We all had our notebooks and we even had one problem, when someone read the data from a Google Colab path instead of from the "Data" folder in the repository. Then we needed to fix the paths so the code could work if someone would try to download the project and run it.
+
+My personal challenge was to update documentation according to the code or data as they changed. There were many such numbers like the total number of rows, missing values, and time ranges for the data to check against actual datasets. Sometimes, they didn't match what we had said in our plan. For example, we mentioned that ridership data was available until 31 July, 2026, while the files themselves went up to 31 August, 2026. It was also difficult to find the licensing information for some of our data providers. NOAA clearly shared data under the CC0 license, but I had to go under the City's terms when referencing CTA data, because no specific license is listed for the CTA ridership datasets.
 
 
 ## Reproducing (Steven/Gabe)
