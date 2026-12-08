@@ -10,7 +10,7 @@ Contributors:
 
 [500-600 words] Description of your project, motivation, research question(s), and any findings.
 
-## Data profile
+## Data Profile
 
 The data used for the study comes from four datasets from two sources, all in the format of comma-separated values (CSV). The detailed description of all columns and the metadata file are available in [DataDict.md](DataDict.md) and [metadata.json](metadata.json), respectively.
 
@@ -66,7 +66,7 @@ The CTA data is published by the City of Chicago on their public data portal. We
 
 Neither of the sources contains personal data. All ridership data is counted per route or station per day, and no individual person can be identified. The ethical issue relates to how we interpret the data. Ridership can be affected by many other factors, such as holidays, service disruptions, and pandemics. Therefore, we avoid implying that changes in ridership are only due to weather conditions.
 
-## Data quality
+## Data Quality
 
 We checked the quality of each dataset before and after any merging. The quality indicators checked included accuracy, completeness, timeliness, and consistency.
 
@@ -80,18 +80,35 @@ We checked the quality of each dataset before and after any merging. The quality
 
 **After integration.** The transit table has 2,461,407 rows. The transit_weather_merged table has 1,154,613 rows. The merged table contains fewer rows because it only retains dates for which both ridership data and weather data are available.
 
-* Data cleaning (Gabe): [max 1000 words] Summarize the data cleaning operations you
+## Data Cleaning (Gabe)
+
+[max 1000 words] Summarize the data cleaning operations you
 performed and explain how each operation addressed specific data quality issues in
 your datasets.
 
 
-* Findings: [~500 words] Description of any findings including numeric results and at least
+## Findings (Brandon)
+
+[~500 words] Description of any findings including numeric results and at least
 one visualization (a visualization is required).
-* Future work: [~500-1000 words] Brief discussion of any lessons learned and potential
+
+
+## Future work (Brandon)
+
+[~500-1000 words] Brief discussion of any lessons learned and potential
 future work.
-* Challenges: [~500 words] Discuss the main challenges you encountered while working
+
+
+## Challenges (Sree)
+
+[~500 words] Discuss the main challenges you encountered while working
 on the project.
-* Reproducing: Sequence of steps required for someone else to reproduce your results.
+
+
+## Reproducing
+
+Sequence of steps required for someone else to reproduce your results.
+
 
 ## References
 
