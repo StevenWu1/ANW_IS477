@@ -121,8 +121,9 @@ With all of the observations included in our joined dataset, attempting to compa
 <img width="1075" height="622" alt="image" src="https://github.com/user-attachments/assets/69b0c296-696c-4438-8ae2-5c6ac2b63ee2" />
 <img width="927" height="531" alt="image" src="https://github.com/user-attachments/assets/5a045121-943e-44ae-963e-3de204405975" />
 
-We decided it's best that no concrete conclusion could be made from these visualizations due to the lack of explicit patterns given the context of our analyis.
+We decided it's best that no concrete conclusion could be made from these visualizations due to the lack of explicit patterns given the context of our analysis.
 
+Our visual and numeric analysis reflects only a few patterns that could reasonably be applied for future planning. For example, precipitation seems to have little impact on the amount of riders on both buses and train, albeit slight increases in demand should be expected.
 
 ## Future work (Brandon)
 
