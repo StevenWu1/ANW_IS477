@@ -2,11 +2,12 @@
 
 Contributors: 
 * Steven Wu
-* 
-* 
+* Gabe Ruiz Camargo
+* Sree Datla
 * Brandon Gacek
 
 ## Summary
+
 [500-600 words] Description of your project, motivation, research question(s), and any findings.
 
 ## Data profile
