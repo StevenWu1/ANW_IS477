@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.40">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>final_project</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="Final_Project_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Final_Project_files/libs/quarto-html/quarto.js"></script>
+<script src="Final_Project_files/libs/quarto-html/popper.min.js"></script>
+<script src="Final_Project_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Final_Project_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Final_Project_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Final_Project_files/libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Final_Project_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Final_Project_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Final_Project_files/libs/bootstrap/bootstrap-973236bd072d72a04ee9cd82dcc9cb29.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<ul>
+<li><p>Title: Title of your project</p></li>
+<li><p>Contributors: Bulleted list of contributors (with optional ORCIDs1). Steven Wu</p></li>
+<li><p>Summary: [500-600 words] Description of your project, motivation, research question(s), and any findings.</p></li>
+</ul>
+<section id="data-profile" class="level2">
+<h2 class="anchored" data-anchor-id="data-profile">Data profile</h2>
+<p>The data used for the study comes from four datasets from two sources, all in the format of comma-separated values (CSV). The detailed description of all columns and the metadata file are available in <a href="DataDict.md">DataDict.md</a> and <a href="metadata.json">metadata.json</a>, respectively.</p>
+<section id="cta-bus-route-daily-ridership" class="level3">
+<h3 class="anchored" data-anchor-id="cta-bus-route-daily-ridership">CTA Bus Route, Daily Ridership</h3>
+<p>File: <a href="Data/Bus_Routes.csv">Data/Bus_Routes.csv</a></p>
+<p>Source: https://data.cityofchicago.org/Transportation/CTA-Ridership-Bus-Routes-Daily-Totals-by-Route/jyb9-n7fm</p>
+<p>This data includes total CTA bus rides per route on each day and has one row per route per day. It comprises 1,124,170 rows covering data from 188 bus routes and 9,374 days ranging from January 1, 2001 to August 31, 2026. The dataset consists of four columns, i.e.&nbsp;route, date, day type, and rides. Route is stored as text because certain route numbers, such as ‘49B’, include letters. For day type, ‘W’ represents weekday (business day), ‘A’ denotes Saturday, while ‘U’ corresponds to Sunday or public holidays. The number of rides is recorded as text with the use of commas, and therefore needs to be converted to integers before analysis.</p>
+<p>This is one of the two ridership measures for us. Since every row has a date, we can merge it with the weather data by date and see how the level of ridership for buses relates to temperature, precipitation, and snowfall.</p>
+</section>
+<section id="cta-l-station-entries-by-day" class="level3">
+<h3 class="anchored" data-anchor-id="cta-l-station-entries-by-day">CTA L Station Entries by Day</h3>
+<p>File: L_Stations.csv</p>
+<p>Source: https://data.cityofchicago.org/Transportation/CTA-Ridership-L-Station-Entries-Daily-Totals/5neh-572f</p>
+<p>This data includes the number of people entering each L station on each day, with all turnstiles at a station added together. There are 1,337,855 rows here covering 149 different station names and the same set of dates (9,374 total). The columns include “station_id”, “stationname”, “date”, “daytype”, and “rides”. The “rides” column has commas in it, as does the bus data. The dataset does not have missing values. However, there are 15,677 rows in this data file where the number of “rides” recorded for that particular station on that date was zero.</p>
+<p>This dataset counts individuals entering a station rather than individuals using one of its lines. Therefore, if one individual entered a station where multiple lines operate, such as Belmont, we cannot determine which line the individual used, i.e., Red Line, Brown Line, or Purple Line. The file shares its date and daytype columns with the bus data file, meaning we can analyze how weather affects both public transport options.</p>
+</section>
+<section id="noaa-temperature-data-chicago-northerly-island" class="level3">
+<h3 class="anchored" data-anchor-id="noaa-temperature-data-chicago-northerly-island">NOAA Temperature Data (Chicago Northerly Island)</h3>
+<p>File: <a href="Data/Temperature.csv">Data/Temperature.csv</a></p>
+<p>Source: https://www.ncdc.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND:USC00111550/detail</p>
+<p>The dataset features a range of daily temperatures. While we accessed the data for the Chicago Northerly Island station (station code: USC00111550), the file also has some rows from another station. The file contains 12,059 rows, of which 7,563 were collected from Northerly Island, between June 1, 2005 and October 18, 2026. The other 4,496 came from Park Ridge station (US1ILCK0192), which is not a temperature-monitoring station, so all of its rows are blank for all the columns where a temperature reading is recorded. The columns we have used from this data set are DATE, TMAX (maximum temperature), TMIN (minimum temperature), and TOBS (temperature at the time of the reading).</p>
+<p>Temperature is one of the main weather variables we are considering for our research questions, since we want to see how warm or cold days influence ridership.</p>
+</section>
+<section id="noaa-precipitation-and-snow-park-ridge" class="level3">
+<h3 class="anchored" data-anchor-id="noaa-precipitation-and-snow-park-ridge">NOAA Precipitation and Snow (Park Ridge)</h3>
+<p>File: <a href="Data/Water.csv">Data/Water.csv</a></p>
+<p>Source: https://www.ncdc.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND:US1ILCK0192/detail</p>
+<p>The above data file provides daily precipitation and snowfall data for the Park Ridge station. The data consists of 4,495 rows from August 31, 2011 to October 17, 2026. The file is comprised of the variables DATE, PRCP (precipitation), SNOW (snowfall), and SNWD (snow depth on the ground). We omitted DAPR, MDPR, WESD, WESF and all flag variables in order to focus only on relevant variables for the purpose of answering the research questions.</p>
+<p>This covers the precipitation and snow part of our research questions. The Park Ridge station is approximately 17 miles from Northerly Island, so the temperature and precipitation for a given day are not measured at the same place.</p>
+</section>
+<section id="how-the-datasets-connect" class="level3">
+<h3 class="anchored" data-anchor-id="how-the-datasets-connect">How the datasets connect</h3>
+<p>All four datasets have in common a date, and we joined the Temperature.csv and Water.csv files on that date in order to create a unified daily weather table. We combined the bus and L datasets into a single transit dataset with 2,461,407 observations. Then, we merged the transit table and the weather table on that date, resulting in a table called “transit_weather_merged” with 1,154,613 entries. Since the datasets cover different date ranges, this table only includes the dates where there was a successful date merge, i.e., the overlapping dates of the datasets.</p>
+</section>
+<section id="open-data-licenses-and-ethical-considerations" class="level3">
+<h3 class="anchored" data-anchor-id="open-data-licenses-and-ethical-considerations">Open Data Licenses and Ethical Considerations</h3>
+<p>The NOAA data is open and under a CC0 license, which means it is completely open and no restrictions apply. NOAA does ask for attribution. NOAA also says that while you can change the data, you cannot call it “original NOAA data”. Our tables are changed data; therefore we are not presenting them as NOAA data.</p>
+<p>The CTA data is published by the City of Chicago on their public data portal. We are using this data as part of our class project, and we aren’t selling or claiming it as official CTA data.</p>
+<p>Neither of the sources contains personal data. All ridership data is counted per route or station per day, and no individual person can be identified. The ethical issue relates to how we interpret the data. Ridership can be affected by many other factors, such as holidays, service disruptions, and pandemics. Therefore, we avoid implying that changes in ridership are only due to weather conditions.</p>
+</section>
+</section>
+<section id="data-quality" class="level2">
+<h2 class="anchored" data-anchor-id="data-quality">Data quality</h2>
+<p>We checked the quality of each dataset before and after any merging. The quality indicators checked included accuracy, completeness, timeliness, and consistency.</p>
+<p><strong>Accuracy.</strong> All four files come from official sources, the CTA through the Chicago Data Portal and NOAA’s GHCN-Daily. We did not change any values from the source dataset except to fix format inconsistencies and the duplicate rows described under consistency. We checked for values that make no sense. The temperatures on Northerly Island range from -7 to 105°F, and TMIN is never higher than TMAX for any day. At Park Ridge, the highest daily precipitation amount is 4.74 inches, and the highest snowfall was 10.5 inches, both of which are feasible for Chicago. From a transit point of view, there were 15,677 L station rows with zero rides and 36 bus route rows with zero rides. These could be closures or real days with no riders, so we kept them and did not drop them.</p>
+<p><strong>Completeness.</strong> The bus file and L file have no missing values. The weather files have some missing values. Temperature.csv has 4,519 missing TMAX values. However, 4,496 of these come from Park Ridge station, because Park Ridge station does not measure temperature. On the other hand, Northerly Island station only has 23 missing TMAX, 50 missing TMIN, and 34 missing TOBS values. Northerly Island station has data for 7,563 out of the total of 7,810 days (about 97%). Water.csv has data for only 4,495 days out of a total of 5,527 days (about 81% of days). PRCP has 179 missing values, SNOW has 1,498 missing values, and SNWD has 3,391 missing values. We replaced the missing values with zero.</p>
+<p><strong>Timeliness.</strong> The bus and L data cover the time period starting from January 1, 2001 to August 31, 2026. The temperature data covers from June 1, 2005 till October 18, 2026, while precipitation data starts on August 31, 2011 and ends on October 17, 2026. However, due to the merge process keeping only the days with overlapping data, our analysis only covers the period when all variables were collected simultaneously.</p>
+<p><strong>Consistency.</strong> The two CTA files used MM/DD/YYYY dates, whereas the NOAA files used YYYY-MM-DD, so we standardized them all to one date format before combining them. Rides were recorded in text format with commas, so we converted them into numerical values. Station 40140 appears as “Skokie” and as “Dempster-Skokie,” so we used the most recent version of the name. There were 618 rows of L station records in 2011 with the same station and date repeating twice with only minor count discrepancies; we resolved this issue by taking an average of them. The Temperature.csv file had two stations under one file, thereby producing two rows for each date in the first merge with the weather files, and we rectified this by handling the stations separately. In addition, the weather data comes from two stations that are approximately 17 miles apart, and thus, the temperature and precipitation values are not collected from the same physical location each day.</p>
+<p><strong>After integration.</strong> The transit table has 2,461,407 rows. The transit_weather_merged table has 1,154,613 rows. The merged table contains fewer rows because it only retains dates for which both ridership data and weather data are available.</p>
+<ul>
+<li><p>Data cleaning (Gabe): [max 1000 words] Summarize the data cleaning operations you performed and explain how each operation addressed specific data quality issues in your datasets.</p></li>
+<li><p>Findings: [~500 words] Description of any findings including numeric results and at least one visualization (a visualization is required).</p></li>
+<li><p>Future work: [~500-1000 words] Brief discussion of any lessons learned and potential future work.</p></li>
+<li><p>Challenges: [~500 words] Discuss the main challenges you encountered while working on the project.</p></li>
+<li><p>Reproducing: Sequence of steps required for someone else to reproduce your results.</p></li>
+</ul>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>Chicago Transit Authority. CTA - Ridership - Bus Routes - Daily Totals by Route. City of Chicago Data Portal. https://data.cityofchicago.org/Transportation/CTA-Ridership-Bus-Routes-Daily-Totals-by-Route/jyb9-n7fm</li>
+<li>Chicago Transit Authority. CTA - Ridership - ‘L’ Station Entries - Daily Totals. City of Chicago Data Portal. https://data.cityofchicago.org/Transportation/CTA-Ridership-L-Station-Entries-Daily-Totals/5neh-572f</li>
+<li>Menne, M.J., et al.&nbsp;(2012). Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. Stations USC00111550 and US1ILCK0192. NOAA National Climatic Data Center. doi:10.7289/V5D21VHZ</li>
+</ul>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

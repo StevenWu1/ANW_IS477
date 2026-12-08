@@ -1,5 +1,8 @@
 * Title: Title of your project
 * Contributors: Bulleted list of contributors (with optional ORCIDs1).
+
+* Steven Wu
+
 * Summary: [500-600 words] Description of your project, motivation, research question(s),
 and any findings.
 
@@ -73,9 +76,11 @@ We checked the quality of each dataset before and after any merging. The quality
 
 **After integration.** The transit table has 2,461,407 rows. The transit_weather_merged table has 1,154,613 rows. The merged table contains fewer rows because it only retains dates for which both ridership data and weather data are available.
 
-* Data cleaning: [max 1000 words] Summarize the data cleaning operations you
+* Data cleaning (Gabe): [max 1000 words] Summarize the data cleaning operations you
 performed and explain how each operation addressed specific data quality issues in
 your datasets.
+
+
 * Findings: [~500 words] Description of any findings including numeric results and at least
 one visualization (a visualization is required).
 * Future work: [~500-1000 words] Brief discussion of any lessons learned and potential
