@@ -1,7 +1,8 @@
-* Title: Title of your project
-* Contributors: Bulleted list of contributors (with optional ORCIDs1).
-
-* Steven Wu
+*Analyzing the Patterns between Weather and Public Transportation Ridership
+* 
+* Contributors: 
+* - Steven Wu
+* - Brandon Gacek
 
 * Summary: [500-600 words] Description of your project, motivation, research question(s),
 and any findings.
