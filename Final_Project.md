@@ -1,11 +1,13 @@
-*Analyzing the Patterns between Weather and Public Transportation Ridership
-* 
-* Contributors: 
-* - Steven Wu
-* - Brandon Gacek
+# Analyzing the Patterns between Weather and Public Transportation Ridership
 
-* Summary: [500-600 words] Description of your project, motivation, research question(s),
-and any findings.
+Contributors: 
+* Steven Wu
+* 
+* 
+* Brandon Gacek
+
+## Summary
+[500-600 words] Description of your project, motivation, research question(s), and any findings.
 
 ## Data profile
 
