@@ -98,9 +98,10 @@ We checked the quality of each dataset before and after any merging. The quality
 
 ## Data Cleaning (Gabe)
 
-[max 1000 words] Summarize the data cleaning operations you
-performed and explain how each operation addressed specific data quality issues in
-your datasets.
+Our cleaning process started before manipulating the databases with code. In the website where we got our weather data, there’s a ton of information you can collect about each of the stations, from humidity to particles in the air, you can go really in-depth into what type of details you get about the air. We decided to lock in on temperature and rain to make the potential process of creating heatmaps and merging much easier. 
+Once we had the databases loaded, we then needed to remove unnecessary data and merge the temperature and weather into a single weather dataset to further manipulate. In both the temperature and rain datasets, we removed any column that had “Attribute” in the title, as we only care about numerical data for the purposes of this project. Next was the left merge from weather to rain using the common ID of the date. Lastly, we split the data into the daily values to better analyze and graph them later.
+A similar process was done with the bus and train data. We made a function that takes a table and adds a column stating whether it's a bus or train and that standardizes datetime so it merges nicely with the weather data. The biggest issue here came from whether we wanted to merge all the data together or if we wanted to differentiate the weather station we collected the data from for each entry. At the time of cleaning, we hadn’t made up our minds, so we did both. We later found that one of the stations had a ton of holes and missing data, so merging was just a time consumer in the end. Next up was to merge the weather and transit data into a usable dataset for the visualization and analysis members to use.
+The last bit of cleaning we did involved fixing the missing values in the merged data as well as chopping off unnecessary data. Through our analysis we found that the Park Ridge weather station had a ton of missing values and was mostly unusable, so instead of merging or keeping separate, we only worked with the Chicago dataset for precipitation but kept both for the climate one, as that one was significantly more complete. As for the missing values, the technique we used to fill them in was to average out the values 2 days ahead and behind to create a middle point of the trends. While it is possible to map them out with time series modeling and predicting programs, that was outside the scope of this particular project. After filtering the data, it was time to start making some visualizations. 
 
 
 ## Findings
