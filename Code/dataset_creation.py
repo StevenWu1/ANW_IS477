@@ -1,16 +1,18 @@
+from pathlib import Path
 import pandas as pd
+DATA_DIR = Path(__file__).resolve().parent.parent / "Data"
 
 # Creates the fully cleaned merged dataset
 def dataset():
     # import data
-    bus = pd.read_csv("../Data/Bus_Routes.csv", low_memory = False)
-    l_station = pd.read_csv("../Data/L_Stations.csv")
+    bus = pd.read_csv(DATA_DIR / "Bus_Routes.csv", low_memory = False)
+    l_station = pd.read_csv(DATA_DIR / "L_Stations.csv")
 
     # TMAX	Maximum temperature
     # TMIN	Minimum temperature
     # TOBS	Temperature at the time of observation
     # Keep only Chicago Northerly Island (USC00111550); Park Ridge rows in Temperature.csv are all NaN
-    temp = pd.read_csv("../Data/Temperature.csv")
+    temp = pd.read_csv(DATA_DIR / "Temperature.csv")
     temp = temp[temp["STATION"] == "USC00111550"].drop(
         columns=["TMAX_ATTRIBUTES", "TMIN_ATTRIBUTES", "TOBS_ATTRIBUTES"]
     )
@@ -29,7 +31,7 @@ def dataset():
     # PRCP	Precipitation
     # SNOW	Snowfall
     # SNWD	Snow depth
-    water = pd.read_csv("../Data/Water.csv")
+    water = pd.read_csv(DATA_DIR / "Water.csv")
     water["is_multiday_prcp"] = water["DAPR"].notna() | water["MDPR"].notna()
     water = water.drop(
         columns=[
