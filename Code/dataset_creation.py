@@ -9,26 +9,49 @@ def dataset():
     # TMAX	Maximum temperature
     # TMIN	Minimum temperature
     # TOBS	Temperature at the time of observation
+    # Keep only Chicago Northerly Island (USC00111550); Park Ridge rows in Temperature.csv are all NaN
     temp = pd.read_csv("../Data/Temperature.csv")
-    temp = temp.drop(columns = ['TMAX_ATTRIBUTES', 'TMIN_ATTRIBUTES', 'TOBS_ATTRIBUTES'])
-    temp.head()
+    temp = temp[temp["STATION"] == "USC00111550"].drop(
+        columns=["TMAX_ATTRIBUTES", "TMIN_ATTRIBUTES", "TOBS_ATTRIBUTES"]
+    )
+    temp["DATE"] = pd.to_datetime(temp["DATE"])
+    temp = temp.set_index("DATE").sort_index()
+    full_temp_idx = pd.date_range(temp.index.min(), temp.index.max(), freq="D")
+    temp = temp.reindex(full_temp_idx)
+    for col in ["TMAX", "TMIN", "TOBS"]:
+        neighbors = pd.concat(
+            [temp[col].shift(2), temp[col].shift(1), temp[col].shift(-1), temp[col].shift(-2)],
+            axis=1,
+        )
+        temp[col] = temp[col].fillna(neighbors.mean(axis=1))
+    temp = temp.reset_index().rename(columns={"index": "DATE"})
 
     # PRCP	Precipitation
     # SNOW	Snowfall
     # SNWD	Snow depth
     water = pd.read_csv("../Data/Water.csv")
-    water = water.drop(columns=['DAPR', 'DAPR_ATTRIBUTES', 'MDPR', 'MDPR_ATTRIBUTES', 'PRCP_ATTRIBUTES', 'SNOW_ATTRIBUTES', 'SNWD_ATTRIBUTES', 'WESD', 'WESD_ATTRIBUTES', 'WESF', 'WESF_ATTRIBUTES'])
-    water = water.fillna(0)
-    water.head()
+    water["is_multiday_prcp"] = water["DAPR"].notna() | water["MDPR"].notna()
+    water = water.drop(
+        columns=[
+            "DAPR", "DAPR_ATTRIBUTES", "MDPR", "MDPR_ATTRIBUTES",
+            "PRCP_ATTRIBUTES", "SNOW_ATTRIBUTES", "SNWD_ATTRIBUTES",
+            "WESD", "WESD_ATTRIBUTES", "WESF", "WESF_ATTRIBUTES",
+        ]
+    )
+    water["DATE"] = pd.to_datetime(water["DATE"])
+    water["SNOW"] = water["SNOW"].fillna(0)
+    water["SNWD"] = water["SNWD"].fillna(0)
+    water.loc[~water["is_multiday_prcp"], "PRCP"] = water.loc[~water["is_multiday_prcp"], "PRCP"].fillna(0)
 
     # TMAX	Maximum temperature
     # TMIN	Minimum temperature
     # TOBS	Temperature at the time of observation
+    # TMEAN (Maximum Temperature + Minimum Temperature) / 2
     # PRCP	Precipitation
     # SNOW	Snowfall
     # SNWD	Snow depth
-    weather = pd.merge(left = temp, right = water, how = "inner", on = "DATE", suffixes = ('_temp', '_water'))
-    weather.head()
+    weather = pd.merge(left=temp, right=water, how="inner", on="DATE", suffixes=("_temp", "_water"))
+    weather["TMEAN"] = (weather["TMAX"] + weather["TMIN"]) / 2
 
     def clean_transit(df, mode, id_col, name_col=None) -> pd.DataFrame:
         out = df.copy()
@@ -52,37 +75,21 @@ def dataset():
 
     # merge bus and L data into a single dataframe
     transit = pd.concat([bus_c, l_c], ignore_index=True)
+    transit["rides"] = transit["rides"].round().astype(int)
+    transit["is_zero_rides"] = transit["rides"] == 0
     transit["year"]  = transit["date"].dt.year
     transit["month"] = transit["date"].dt.month
     transit["dow"]   = transit["date"].dt.day_name()
     transit["daytype"] = transit["daytype"].map({"W": "Weekday", "A": "Saturday", "U": "Sunday/Holiday"})
+    transit.loc[(transit["daytype"] == "Sunday/Holiday") & (transit["dow"] == "Sunday"), "daytype"] = "Sunday"
+    transit.loc[(transit["daytype"] == "Sunday/Holiday") & (transit["dow"] != "Sunday"), "daytype"] = "Holiday"
 
-    # THIS MERGING KEEPS THE STATION IDENTITY, SO YOU CAN TELL THE TWO ROWS APART
-    weather_merge = weather.copy()
-    weather_merge["DATE"] = pd.to_datetime(weather_merge["DATE"])
+    weather_daily = weather[
+        ["DATE", "TMAX", "TMIN", "TOBS", "TMEAN", "PRCP", "SNOW", "SNWD", "is_multiday_prcp"]
+    ]
 
-    # Keep the station identity so you can tell the two rows apart
-    weather_merge = weather_merge.rename(columns={
-        "NAME_temp": "temp_station",
-        "LATITUDE_temp": "temp_lat",
-        "LONGITUDE_temp": "temp_lon",
-    })[["DATE", "temp_station", "temp_lat", "temp_lon", "TMAX", "TMIN", "TOBS", "PRCP", "SNOW", "SNWD"]]
-
-    transit_weather = transit.merge(
-        weather_merge,
-        how="inner",
-        left_on="date",
-        right_on="DATE",
-        validate="many_to_many",   # most dates have 2 weather rows, so each transit row repeats
+    transit_weather_merged = transit.merge(
+        weather_daily, how="inner", left_on="date", right_on="DATE", validate="many_to_one"
     ).drop(columns="DATE")
 
-    # THIS MERGE MERGES THE STATION IDENTITY, FOR MAPPING PURPOSES SO THAT THERE ARE NO REPEATS
-    weather_daily = (weather.assign(DATE=pd.to_datetime(weather["DATE"]))
-                            .groupby("DATE", as_index=False)
-                            .agg(TMAX=("TMAX", "mean"), TMIN=("TMIN", "mean"), TOBS=("TOBS", "mean"),
-                                PRCP=("PRCP", "first"), SNOW=("SNOW", "first"), SNWD=("SNWD", "first")))
-
-    transit_weather_merged = transit.merge(weather_daily, how="inner", left_on="date", right_on="DATE",
-                                    validate="many_to_one").drop(columns="DATE")
-    
     return transit_weather_merged
