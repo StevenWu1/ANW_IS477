@@ -7,7 +7,7 @@ Contributors:
 * Sree Datla
 * Brandon Gacek
 
-## Summary (Sree)
+## Summary
 
 Our project is examining how the weather impacts public transportation usage in Chicago. Weather is often a key factor in the ways by which people get around a city. A very cold or snowy day could be a factor that causes some individuals to use the bus instead of walking. It may also mean others decide to stay at home and not go out at all. If such behavior patterns are indeed real and able to be measured, they may be useful for the Chicago Transit Authority (CTA) as they plan service offerings, such as when to add or reduce service through the addition or subtraction of buses or trains.
 
@@ -125,13 +125,13 @@ We decided it's best that no concrete conclusion could be made from these visual
 
 Our visual and numeric analysis reflects only a few patterns that could reasonably be applied for future planning. For example, precipitation seems to have little impact on the amount of riders on both buses and train, albeit slight increases in demand should be expected.
 
-## Future work (Brandon)
+## Future Work
 
-[~500-1000 words] Brief discussion of any lessons learned and potential
-future work.
+While our analysis generated some interesting visualizations, the conclusions that could be drawn were limited. For future work, it might be beneficial to add more datasets that expand on potential causes of ridership amounts if any. If our goal is to find what causes ridership to increase or decrease, we also should attempt to understand first the ridership variable in context (outside of the dataset and simply thinking logically). Would ridership decrease under typical changing conditions? Is there a regular reason people wouldn't need to use public transportation? The answer to these questions is likely not, since people living far need to travel to work or necessary front-line places like grocery stores. This was the inherent flaw in our analysis. Analyzing ridership this way helps us pinpoint what may impact the variable. If brainstorming produces valid ideas that could be potentially be useful in city planning (maybe unlike weather), then appending the dataset to the current one and reanalyzing could be useful.
 
+Aside from that, potentially the best advice moving forward to keep the goal of enhancing city planning around public transportation is to determine how demand for public transportation is spread throughout the city, for example by introducing station locations for buses and trains and corresponding ridership amounts and times. To remain with the weather planning, we may need to look for other ways cities can plan around it besides ridership -- something that would be more variably impacted by it.
 
-## Challenges (Sree)
+## Challenges
 
 The first problem we came across was the weather data itself. We downloaded Temperature.csv from the Northerly Island station and it was not all from the Northerly Island station, it had rows from two different stations in it. Park Ridge doesn't measure temperature, so all 4,496 of its rows were blank for every temperature measurement. When merging these weather data sets, we ended up with two rows for most dates instead of one, since we were merging the Northerly Island station and the Park Ridge station data sets.
 
