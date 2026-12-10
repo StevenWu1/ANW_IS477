@@ -2,10 +2,14 @@
 
 Contributors: 
 
-* Steven Wu
-* Gabe Ruiz Camargo
-* Sree Datla
-* Brandon Gacek
+- Steven Wu
+  - Initial Dataset Cleaning and Exploration
+  - Reproducibility and Documentation
+  - Creation of Final Visualizations and Analysis
+  - Improved Streamlining of Code
+- Gabe Ruiz Camargo
+- Sree Datla
+- Brandon Gacek
 
 ## Summary
 
@@ -150,9 +154,77 @@ There were also problems when trying to work as a group using notebooks separate
 My personal challenge was to update documentation according to the code or data as they changed. There were many such numbers like the total number of rows, missing values, and time ranges for the data to check against actual datasets. Sometimes, they didn't match what we had said in our plan. For example, we mentioned that ridership data was available until 31 July, 2026, while the files themselves went up to 31 August, 2026. It was also difficult to find the licensing information for some of our data providers. NOAA clearly shared data under the CC0 license, but I had to go under the City's terms when referencing CTA data, because no specific license is listed for the CTA ridership datasets.
 
 
-## Reproducing (Steven/Gabe)
+## Reproducing
+This section will cover everything that is needed to set up the environment, obtain the datasets, and verify the outputs.
 
-Sequence of steps required for someone else to reproduce your results.
+System Requirements
+•	macOS, Linux, or Windows
+•	Python 3.8 or higher (tested on Python 3.12)
+•	Approximately 250 MB of free disk space
+•	internet access for initial data for cloning the repository, installing Python packages, and downloading the raw data
+
+### Step 1: Clone the Repository
+```bash
+git clone https://github.com/StevenWu1/ANW_IS477.git
+```
+### Step 2: Set Up the Python Environment using Pip and Venv
+
+```bash
+python -m venv venv
+source venv/bin/activate
+pip install pandas
+pip install numpy
+pip install matplotlib
+```
+
+Step 3: Obtain and Verify the Data
+The raw CTA ridership files and the weather data are both small enough to be uploaded to GitHub and are thus included in the Data/ folder. You may also download the data yourself from the links in the reference section.
+
+```text
+ANW_IS477/
+├── Code/
+│   ├── dataset_creation.py
+│   ├── deep_clean.ipynb
+│   └── ... (final analysis scripts/notebooks)
+├── Data/
+│   ├── Bus_Routes.csv
+│   ├── L_Stations.csv
+│   ├── Temperature.csv
+│   └── Water.csv
+├── Visualizations/
+│   └── MonthlyRainSnowRider.png
+│   └── MonthlyTempRider.png
+├── DataDict.md
+├── metadata.json
+└── Final_Project.md
+```
+
+Before running the pipeline, verify the SHA-256 checksums of the raw files against metadata.json:
+
+### Replace * with name of file
+```bash
+shasum -a 256 Data/*.csv
+```
+
+Expected SHA-256 checksums:
+* `Bus_Routes.csv`: `af9267378d37ff28bcd31e23574606a06415daa4518384b34b2d82003bde53f5`
+* `L_Station.csv`: `83dad75cb7ac3fa7aa35b294cd77a10067513b47fed64398f4fcb1d156855508`
+* `Temperature.csv`: `3f2cc9e1d8cd46429beafa7540acc91e84daa88c10cfafebbca21afdb4dc69d9`
+* `Water.csv`: `2e63fcaff3f020bf90c58fb87f07d4e7329df1fe82a4df0b00cf6195a40089e0`
+
+### Workflow
+This section documents the executive steps of the pipeline. 
+
+#### Option A: Run everything at once:
+```bash python run_all.py```
+
+This single command will execute the data cleaning, weather-transit merging, summary statistics, and figure generation in sequence.
+
+#### Option B: Run step-by-step
+1.	Open `Final_Visualizations.ipynb` in Jupyter or VS Code
+2.	Click Run All to execute each step in order: from loading and cleaning the raw CSVs via `dataset_creation.py` and generating summary statistics and figures in the `Visualizations` folder.
+
+
 
 
 ## References
