@@ -118,7 +118,8 @@ The findings of our explanation regard the relationships between specific variab
 In our initial visualizations used to explore each dataset, we found average daily bus ridership in the city to have the most people on weekdays (bus-700,000, L-460,000), followed by Saturdays (bus-440,000, L-295,000), then Sundays (bus-315,000, L-215,000). Total, the bus route 79 was by far the most popular, having around 230 million rides total in our dataset's time range, with route 9 coming in second at around 190 million total rides. From 2001 (when our dataset begins) to 2013, total bus ridership hovered around 26 million before slowly beginning to decline to around 18 million in 2019. Due to Coronavirus, there was then a sharp dip in ridership to only around 600,000 before climbing up to 1.7 million where it sits as of 2026.
 
 We created a chart to visualize the pattern of snow and rainfall amounts over the years that can be seen below.
-<img width="1530" height="615" alt="image" src="https://github.com/user-attachments/assets/6e3bc436-5a72-4af5-9aca-dfc52443332a" />
+
+<img width="1200" height="500" alt="image" src="https://github.com/user-attachments/assets/25a20532-5be6-435e-af60-5d02d02a2e01" />
 
 2025 experienced a massive amount of snow in the beginning of the year, whereas years 2016-2018 and 2022-2025 did not experience nearly as much, the latter range representing amounts below what is typical.
 
@@ -126,8 +127,7 @@ We saw only a slight increase in average daily ridership for buses when it was r
 
 With all of the observations included in our joined dataset, attempting to compare daily L and bus ridership to temperature left us with mostly inconclusive results. Below are visualizations comparing L ridership to average temperature and bus ridership to maximum temperature.
 
-<img width="1075" height="622" alt="image" src="https://github.com/user-attachments/assets/69b0c296-696c-4438-8ae2-5c6ac2b63ee2" />
-<img width="927" height="531" alt="image" src="https://github.com/user-attachments/assets/5a045121-943e-44ae-963e-3de204405975" />
+<img width="1200" height="500" alt="image" src="https://github.com/user-attachments/assets/f1e00dec-0e75-4cb9-8fe6-3d4809b60fc9" />
 
 We decided it's best that no concrete conclusion could be made from these visualizations due to the lack of explicit patterns given the context of our analysis.
 
