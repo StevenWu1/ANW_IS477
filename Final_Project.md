@@ -10,6 +10,10 @@ Contributors:
 - Gabe Ruiz Camargo
 - Sree Datla
 - Brandon Gacek
+  - Made portion of visulizations
+  - Conducting numeric analysis
+  - Derived valid applications and conclusions from analysis
+  - Explained potential changes for future work on datasets
 
 ## Summary
 
