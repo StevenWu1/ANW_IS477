@@ -100,7 +100,7 @@ We checked the quality of each dataset before and after any merging. The quality
 
 **After integration.** The transit table has 2,461,407 rows. The transit_weather_merged table has 1,154,613 rows. The merged table contains fewer rows because it only retains dates for which both ridership data and weather data are available.
 
-## Data Cleaning (Gabe)
+## Data Cleaning
 
 Our cleaning process started before manipulating the databases with code. In the website where we got our weather data, there’s a ton of information you can collect about each of the stations, from humidity to particles in the air, you can go really in-depth into what type of details you get about the air. We decided to lock in on temperature and rain to make the potential process of creating heatmaps and merging much easier. 
 
@@ -129,7 +129,7 @@ With all of the observations included in our joined dataset, attempting to compa
 
 <img width="1200" height="500" alt="image" src="https://github.com/user-attachments/assets/f1e00dec-0e75-4cb9-8fe6-3d4809b60fc9" />
 
-We decided it's best that no concrete conclusion could be made from these visualizations due to the lack of explicit patterns given the context of our analysis.
+This visualization does show a clearer pattern, but it's not completely proven to be correlated. As you can see, the time periods in which it is much hotter see a lot less passengers in public transport. This could be to people wanting to stay indoors when it's unbearably hot or because they're traveling away from the city during the summer so there's just less people overall in the city. 
 
 Our visual and numeric analysis reflects only a few patterns that could reasonably be applied for future planning. For example, precipitation seems to have little impact on the amount of riders on both buses and train, albeit slight increases in demand should be expected.
 
