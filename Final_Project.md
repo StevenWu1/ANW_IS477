@@ -8,6 +8,9 @@ Contributors:
   - Creation of Final Visualizations and Analysis
   - Improved Streamlining of Code
 - Gabe Ruiz Camargo
+  - Data cleaning and dataset merging
+  - Data Handling documentation
+  - Creation of Final visualization and Analysis
 - Sree Datla
 - Brandon Gacek
   - Made portion of visulizations
