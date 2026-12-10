@@ -12,6 +12,10 @@ Contributors:
   - Data Handling documentation
   - Creation of Final visualization and Analysis
 - Sree Datla
+  - Data Profile and Data Quality Assessment
+  - Data Dictionary and Metadata File
+  - Dataset Licensing and References
+  - Summary and Challenges Sections
 - Brandon Gacek
   - Made portion of visulizations
   - Conducting numeric analysis
